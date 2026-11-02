@@ -19,9 +19,13 @@ local function spawn(cmd)
     term = true,
     on_exit = function()
       vim.schedule(function()
-        if vim.api.nvim_buf_is_valid(buf) then
-          vim.api.nvim_buf_delete(buf, { force = true })
+        if not vim.api.nvim_buf_is_valid(buf) then
+          return
         end
+        for _, term_win in ipairs(vim.fn.win_findbuf(buf)) do
+          vim.api.nvim_win_close(term_win, true)
+        end
+        vim.api.nvim_buf_delete(buf, { force = true })
       end)
     end,
   })
@@ -38,7 +42,7 @@ function M.toggle()
     shell.win = open_float(shell.buf)
     vim.cmd.startinsert()
   else
-    shell.buf, shell.win = spawn({ vim.o.shell })
+    shell.buf, shell.win = spawn({ vim.o.shell, '-i' })
   end
 end
 
