@@ -24,7 +24,7 @@
     "code_actions": true,
   },
   "minimap": {
-    "show": "auto",
+    "show": "always",
   },
   "diff_view_style": "unified",
   "which_key": {
