@@ -7,6 +7,7 @@ require('nvim-treesitter').install({
   'git_rebase',
   'gitcommit',
   'html',
+  'java',
   'javascript',
   'jsdoc',
   'json',
