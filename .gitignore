@@ -47,11 +47,6 @@
 !kitty/*.conf
 !kitty/
 
-!mako/*
-!mako/
-
-!micro/
-
 !nvim/**
 !nvim/
 
@@ -71,20 +66,6 @@
 
 !rog/*
 !rog/
-
-!swaylock/*
-!swaylock/
-
-!waybar/modules/*
-!waybar/modules/
-!waybar/*
-!waybar/
-
-!wlogout/*
-!wlogout/
-
-!wofi/*
-!wofi/
 
 !zed/keymap.json
 !zed/settings.json
