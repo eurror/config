@@ -3,46 +3,11 @@
 !awesome-mac-apps.md
 !.ideavimrc
 
-!Code/User/keybindings.json
-!Code/User/settings.json
-!Code/User/
-!Code/
-
-!Kvantum/*
-!Kvantum/
-
-!alacritty/*
-!alacritty/
-
-!dunst/*
-!dunst/
-
-!ghostty/*
-!ghostty/
-
 !git/*
 !git/
 
-!gtk-3.0/settings.ini
-!gtk-4.0/settings.ini
-!gtk-3.0/
-!gtk-4.0/
-
 !hammerspoon/*
 !hammerspoon/
-
-!helix/themes/*
-!helix/themes/
-!helix/*
-!helix/
-
-!hypr/config/*
-!hypr/config/
-!hypr/*
-!hypr/
-
-!i3/*
-!i3/
 
 !kitty/*.conf
 !kitty/
@@ -50,19 +15,8 @@
 !nvim/**
 !nvim/
 
-!qt5ct/*
-!qt5ct/
-
-!picom/*
-!picom/
-
-!polybar/scripts/*
-!polybar/scripts/
-!polybar/*
-!polybar/
-
-!rofi/*
-!rofi/
+!noctalia/**
+!noctalia/
 
 !rog/*
 !rog/
