@@ -48,5 +48,3 @@ o.completeopt = 'menuone,noselect,popup,fuzzy'
 
 o.wildmode = 'noselect:lastused,full'
 o.wildoptions = 'pum,fuzzy'
-
-vim.cmd.packadd('nvim.undotree')

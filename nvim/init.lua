@@ -1,12 +1,16 @@
 vim.g.mapleader = ' '
-vim.g.maplocalleader = '\\'
+vim.g.maplocalleader = ' '
 
 require('vim._core.ui2').enable({})
 
 require('config.options')
 require('config.autocmds')
-require('plugins')
-require('config.lsp')
-require('config.modes')
+require('config.plugins')
+require('config.ui')
 require('config.statusline')
+require('config.navigation')
+require('config.git')
+require('config.treesitter')
+require('config.lsp')
+require('config.formatting')
 require('config.keymaps')

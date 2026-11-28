@@ -1,5 +1,11 @@
-local clue = require('mini.clue')
+require('vscode').setup({})
+vim.cmd.colorscheme('vscode')
 
+local icons = require('mini.icons')
+icons.setup()
+icons.mock_nvim_web_devicons()
+
+local clue = require('mini.clue')
 clue.setup({
   triggers = {
     { mode = { 'n', 'x' }, keys = '<Leader>' },
@@ -26,4 +32,12 @@ clue.setup({
     clue.gen_clues.z(),
   },
   window = { delay = 300 },
+})
+
+local bufferline = require('bufferline')
+bufferline.setup({
+  options = {
+    style_preset = bufferline.style_preset.default,
+    diagnostics = 'nvim_lsp',
+  },
 })

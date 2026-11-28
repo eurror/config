@@ -1,34 +1,35 @@
 local map = vim.keymap.set
 
-local function fzf(picker, opts)
+local function fzf(picker)
   return function()
-    require('fzf-lua')[picker](opts)
+    require('fzf-lua')[picker]()
   end
-end
-
-local function buffer_dir()
-  if vim.bo.filetype == 'oil' then
-    return require('oil').get_current_dir()
-  end
-  return vim.fn.expand('%:p:h')
 end
 
 map('x', 'R', 'P', { desc = 'Replace selection keeping register' })
 map({ 'n', 'i', 'x' }, '<A-CR>', '<Esc>o', { desc = 'Open line below' })
+map('n', '<leader>w', '<C-w>', { remap = true, desc = 'Window' })
+map('n', '<leader>u', '<Cmd>Undotree<CR>', { desc = 'Undotree' })
+map({ 'n', 'x' }, '<leader>=', function()
+  require('conform').format({ async = true })
+end, { desc = 'Format' })
 
-map('n', '<leader>f', function()
+map('n', '<leader>e', function()
+  require('yazi').yazi()
+end, { desc = 'File explorer' })
+map('n', '<leader>ff', function()
   require('fff').find_files()
 end, { desc = 'Files' })
 map('n', '<leader>F', function()
-  require('fff').find_files_in_dir(buffer_dir())
+  require('fff').find_files_in_dir(vim.fn.expand('%:p:h'))
 end, { desc = 'Files in buffer directory' })
-map('n', '<leader>b', fzf('buffers'), { desc = 'Buffers' })
 map('n', '<leader>/', function()
   require('fff').live_grep()
 end, { desc = 'Grep' })
 map({ 'n', 'x' }, '<leader>*', function()
   require('fff').live_grep_under_cursor()
 end, { desc = 'Grep word or selection' })
+map('n', '<leader>fb', fzf('buffers'), { desc = 'Buffers' })
 map('n', '<leader>s', fzf('lsp_document_symbols'), { desc = 'Document symbols' })
 map('n', '<leader>S', fzf('lsp_live_workspace_symbols'), { desc = 'Workspace symbols' })
 map('n', '<leader>d', fzf('diagnostics_document'), { desc = 'Diagnostics' })
@@ -37,15 +38,6 @@ map('n', '<leader>j', fzf('jumps'), { desc = 'Jumplist' })
 map('n', "<leader>'", fzf('resume'), { desc = 'Resume last picker' })
 map('n', '<leader>?', fzf('keymaps'), { desc = 'Keymaps' })
 map('n', '<leader>h', fzf('helptags'), { desc = 'Help' })
-
-map('n', '<leader>e', function()
-  require('oil').open()
-end, { desc = 'File explorer' })
-map('n', '<leader>w', '<C-w>', { remap = true, desc = 'Window' })
-map('n', '<leader>u', '<Cmd>Undotree<CR>', { desc = 'Undotree' })
-map({ 'n', 'x' }, '<leader>=', function()
-  require('conform').format({ async = true })
-end, { desc = 'Format' })
 
 map('n', '<leader>gg', function()
   require('config.terminal').lazygit()
