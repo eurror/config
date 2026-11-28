@@ -3,13 +3,13 @@
 !awesome-mac-apps.md
 !.ideavimrc
 
-!git/*
+!git/**
 !git/
 
-!hammerspoon/*
+!hammerspoon/**
 !hammerspoon/
 
-!kitty/*.conf
+!kitty/**
 !kitty/
 
 !nvim/**
@@ -18,9 +18,15 @@
 !noctalia/**
 !noctalia/
 
-!rog/*
+!rog/**
 !rog/
 
 !zed/keymap.json
 !zed/settings.json
 !zed/
+
+!yazi/**
+!yazi/
+
+!niri/**
+!niri/

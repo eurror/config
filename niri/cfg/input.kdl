@@ -1,0 +1,28 @@
+// ────────────── Input Configuration ──────────────
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Input
+
+input {
+    keyboard {
+        xkb {
+            layout "us,ru"
+            options "grp:alt_shift_toggle"
+        }
+        repeat-delay 200
+        repeat-rate 25
+    }
+
+    touchpad {
+        tap
+        dwt
+        drag true
+        drag-lock
+        accel-profile "flat"
+    }
+
+    mouse {
+        accel-profile "flat"
+        accel-speed 0.0
+    }
+
+    focus-follows-mouse
+}
