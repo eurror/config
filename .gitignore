@@ -2,11 +2,12 @@
 !Brewfile
 !awesome-mac-apps.md
 !.ideavimrc
+!.gitattributes
 
 !git/**
 !git/
 
-!hammerspoon/**
+!hammerspoon/*
 !hammerspoon/
 
 !kitty/**
@@ -30,3 +31,6 @@
 
 !niri/**
 !niri/
+
+!runcat/**
+!runcat/
