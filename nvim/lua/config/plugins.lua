@@ -41,6 +41,8 @@ vim.pack.add({
   github('gipo355/nvim-intellij-lsp'),
 
   github('stevearc/conform.nvim'),
+  github('nvim-mini/mini.pairs'),
+  github('windwp/nvim-ts-autotag'),
 })
 
 vim.cmd.packadd('nvim.undotree')

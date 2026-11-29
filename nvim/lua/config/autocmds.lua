@@ -53,3 +53,21 @@ autocmd('FileType', {
     vim.bo[args.buf].tabstop = 2
   end,
 })
+
+autocmd({ 'InsertLeave', 'TextChanged', 'FocusLost', 'BufLeave' }, {
+  callback = function(args)
+    local buf = args.buf
+    local bo = vim.bo[buf]
+    if
+      bo.modified
+      and bo.modifiable
+      and not bo.readonly
+      and bo.buftype == ''
+      and vim.api.nvim_buf_get_name(buf) ~= ''
+    then
+      vim.api.nvim_buf_call(buf, function()
+        vim.cmd('silent! lockmarks update')
+      end)
+    end
+  end,
+})

@@ -9,7 +9,6 @@ end
 map('n', '<Esc>', '<cmd>nohlsearch<CR>')
 map('x', 'R', 'P', { desc = 'Replace selection keeping register' })
 map({ 'n', 'i', 'x' }, '<A-CR>', '<Esc>o', { desc = 'Open line below' })
-map('n', '<leader>w', '<C-w>', { remap = true, desc = 'Window' })
 map('n', '<leader>u', '<Cmd>Undotree<CR>', { desc = 'Undotree' })
 map({ 'n', 'x' }, '<leader>=', function()
   require('conform').format({ async = true })
