@@ -29,7 +29,7 @@ clue.setup({
     clue.gen_clues.windows(),
     clue.gen_clues.z(),
   },
-  window = { delay = 300 },
+  window = { delay = 0 },
 })
 
 local bufferline = require('bufferline')

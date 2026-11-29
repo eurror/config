@@ -150,7 +150,7 @@ vim.lsp.config('ruff', {
 vim.lsp.enable(vim.tbl_keys(servers))
 
 require('intellij-lsp').setup({
-  jdk = '/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home',
+  jdk = '$JAVA_HOME',
   jvm_args = { '-Xmx4096m' },
   organize_imports_on_save = true,
   build_tool = 'maven',
