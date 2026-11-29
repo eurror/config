@@ -23,7 +23,7 @@ end
 
 vim.pack.add({
   github('Mofiqul/vscode.nvim'),
-  github('nvim-mini/mini.icons'),
+  github('nvim-tree/nvim-web-devicons'),
   github('nvim-mini/mini.clue'),
   github('akinsho/bufferline.nvim'),
 

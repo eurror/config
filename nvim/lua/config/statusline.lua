@@ -63,7 +63,7 @@ local function filetype()
   if ft == '' then
     return ''
   end
-  return require('mini.icons').get('filetype', ft) .. ' ' .. ft
+  return (require('nvim-web-devicons').get_icon_by_filetype(ft, { default = true })) .. ' ' .. ft
 end
 
 function M.render()

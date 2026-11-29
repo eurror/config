@@ -1,9 +1,7 @@
 require('vscode').setup({})
 vim.cmd.colorscheme('vscode')
 
-local icons = require('mini.icons')
-icons.setup()
-icons.mock_nvim_web_devicons()
+require('nvim-web-devicons').setup()
 
 local clue = require('mini.clue')
 clue.setup({
