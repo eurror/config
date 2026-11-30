@@ -1,5 +1,32 @@
 {
-  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "title_bar": {
+    "show": "never"
+  },
+  "extend_comment_on_newline": false,
+  "colorize_brackets": true,
+  "always_treat_brackets_as_autoclosed": true,
+  "preferred_line_length": 120,
+  "vim": {
+    "use_regex_search": false
+  },
+  "drag_and_drop_selection": {
+    "enabled": false
+  },
+  "hover_popover_sticky": false,
+  "hover_popover_enabled": false,
+  "scroll_beyond_last_line": "off",
+  "markdown_preview": {
+    "open_markdown_files_in_preview": true,
+    "font_family": "SF Pro Display"
+  },
+  "ui_font_family": "SF Pro Display",
+  "reveal_if_open": true,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false
+  },
+  "buffer_font_family": "Liga SFMono Nerd Font",
   "git": {
     "inline_blame": {
       "enabled": false,
