@@ -62,8 +62,8 @@
   format = ssh
 [user]
   signingkey = ~/.ssh/id_ed25519.pub
-[status]
-  showUntrackedFiles = no
+; [status]
+;   showUntrackedFiles = no
 
 [includeIf "gitdir:~/Developer/"]
   path = ~/.gitconfig
