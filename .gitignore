@@ -34,3 +34,6 @@
 
 !runcat/**
 !runcat/
+
+!zsh/**
+!zsh/
