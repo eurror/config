@@ -1,4 +1,14 @@
 {
+  "collaboration_panel": {
+    "default_width": 300.0,
+    "button": false
+  },
+  "terminal": {
+    "default_height": 300.0,
+    "default_width": 300.0,
+    "option_as_meta": true,
+    "show_count_badge": true
+  },
   "title_bar": {
     "show": "never"
   },
@@ -28,6 +38,13 @@
   },
   "buffer_font_family": "Liga SFMono Nerd Font",
   "git": {
+    "file_diff": {
+      "show_full_file": false
+    },
+    "auto_fetch": {
+      "interval_secs": 600,
+      "enabled": true
+    },
     "inline_blame": {
       "enabled": false,
     },
@@ -36,7 +53,10 @@
     "background_coloring": "indent_aware",
   },
   "agent": {
+    "default_height": 300.0,
+    "default_width": 300.0,
     "threads_sidebar": {
+      "auto_open": false,
       "position": "right",
     },
     "dock": "right",
@@ -68,17 +88,23 @@
   "vim_mode": true,
   "relative_line_numbers": "enabled",
   "cursor_blink": false,
-  "icon_theme": "Material Icon Theme",
   "theme": {
     "dark": "VSCode Dark Modern",
     "light": "VSCode Dark Modern",
   },
   "git_panel": {
+    "show_count_badge": true,
+    "file_icons": true,
+    "collapse_untracked_diff": true,
+    "fallback_branch_name": "master",
+    "default_width": 300.0,
     "tree_view": true,
     "group_by": "none",
     "dock": "left",
   },
   "project_panel": {
+    "default_width": 300.0,
+    "git_status_indicator": true,
     "dock": "left",
   },
 }
