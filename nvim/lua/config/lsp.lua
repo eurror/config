@@ -1,6 +1,5 @@
 local servers = {
   astro = 'astro-language-server',
-  basedpyright = 'basedpyright',
   docker_language_server = 'docker-language-server',
   eslint = 'eslint-lsp',
   intelephense = 'intelephense',
@@ -9,6 +8,7 @@ local servers = {
   marksman = 'marksman',
   postgres_lsp = 'postgres-language-server',
   ruff = 'ruff',
+  ty = 'ty',
   vtsls = 'vtsls',
   yamlls = 'yaml-language-server',
 }
@@ -88,18 +88,11 @@ local function lua_ls_library()
   return paths
 end
 
-vim.lsp.config('basedpyright', {
+vim.lsp.config('ty', {
   settings = {
-    basedpyright = {
-      disableOrganizeImports = true,
-      analysis = {
-        typeCheckingMode = 'off',
-        useLibraryCodeForTypes = true,
-        diagnosticMode = 'openFilesOnly',
-        autoImportCompletions = true,
-        autoSearchPaths = true,
-        logLevel = 'Warning',
-      },
+    ty = {
+      diagnosticMode = 'openFilesOnly',
+      completions = { autoImport = true },
     },
   },
 })

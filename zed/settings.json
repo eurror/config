@@ -10,6 +10,8 @@
     "show_count_badge": true
   },
   "title_bar": {
+    "show_menus": true,
+    "open_menus_on_hover": false,
     "show": "never"
   },
   "extend_comment_on_newline": false,
