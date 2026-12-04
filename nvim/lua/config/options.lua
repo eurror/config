@@ -48,3 +48,6 @@ o.completeopt = 'menuone,noselect,popup,fuzzy'
 
 o.wildmode = 'noselect:lastused,full'
 o.wildoptions = 'pum,fuzzy'
+
+vim.g.loaded_netrwPlugin = 1
+

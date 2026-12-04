@@ -15,7 +15,13 @@ map({ 'n', 'x' }, '<leader>=', function()
 end, { desc = 'Format' })
 
 map('n', '<leader>e', function()
-  require('yazi').yazi()
+  local file = vim.api.nvim_buf_get_name(0)
+  require('neo-tree.command').execute({
+    toggle = true,
+    position = 'float',
+    dir = vim.uv.cwd(),
+    reveal_file = (file ~= '' and vim.uv.fs_stat(file)) and file or nil,
+  })
 end, { desc = 'File explorer' })
 map('n', '<leader>ff', fzf('files'), { desc = 'Files' })
 map('n', '<leader>fF', function()

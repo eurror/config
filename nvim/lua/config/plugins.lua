@@ -31,6 +31,8 @@ vim.pack.add({
   github('ibhagwan/fzf-lua'),
   github('nvim-lua/plenary.nvim'),
   { src = github('mikavilpas/yazi.nvim'), version = vim.version.range('*') },
+  github('nvim-neo-tree/neo-tree.nvim'),
+  github('MunifTanjim/nui.nvim'),
 
   github('lewis6991/gitsigns.nvim'),
 
