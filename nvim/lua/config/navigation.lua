@@ -20,18 +20,33 @@ local function grep_in_selected_files(selected_files)
   })
 end
 
-vim.g.loaded_netrwPlugin = 1
-
-vim.api.nvim_create_autocmd('UIEnter', {
-  group = vim.api.nvim_create_augroup('config.navigation', { clear = true }),
-  once = true,
-  callback = function()
-    require('yazi').setup({
-      open_for_directories = true,
-      integrations = {
-        grep_in_directory = grep_in_directory,
-        grep_in_selected_files = grep_in_selected_files,
+require('neo-tree').setup({
+  filesystem = {
+    hijack_netrw_behavior = 'open_default',
+    commands = {
+      grep = function(state)
+        local node = state.tree:get_node()
+        if node ~= nil then
+          grep_in_directory(node.type == 'directory' and node.path or vim.fs.dirname(node.path))
+        end
+      end,
+      grep_visual = function(_, selected_nodes)
+        local files = {}
+        for _, node in ipairs(selected_nodes) do
+          if node.type == 'file' then
+            files[#files + 1] = node.path
+          end
+        end
+        if #files > 0 then
+          grep_in_selected_files(files)
+        end
+      end,
+    },
+    window = {
+      position = 'float',
+      mappings = {
+        ['<C-g>'] = 'grep',
       },
-    })
-  end,
+    },
+  },
 })
