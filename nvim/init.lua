@@ -334,8 +334,35 @@ o.statusline = '%!v:lua.render_statusline()'
 local fzf_lua = require('fzf-lua')
 fzf_lua.setup({
   defaults = { file_icons = 'devicons' },
+  winopts = {
+    width = 1,
+    height = 1,
+    col = 0.1,
+  },
 })
 fzf_lua.register_ui_select()
+
+local lsp_pickers = {
+  references = 'lsp_references',
+  definition = 'lsp_definitions',
+  declaration = 'lsp_declarations',
+  type_definition = 'lsp_typedefs',
+  implementation = 'lsp_implementations',
+  document_symbol = 'lsp_document_symbols',
+  workspace_symbol = 'lsp_live_workspace_symbols',
+  incoming_calls = 'lsp_incoming_calls',
+  outgoing_calls = 'lsp_outgoing_calls',
+}
+
+for method, picker in pairs(lsp_pickers) do
+  vim.lsp.buf[method] = function()
+    fzf_lua[picker]()
+  end
+end
+
+vim.lsp.buf.typehierarchy = function(kind)
+  fzf_lua[kind == 'subtypes' and 'lsp_type_sub' or 'lsp_type_super']()
+end
 
 local function grep_in_directory(directory)
   require('fff').live_grep({ cwd = directory, title = 'Grep in ' .. directory })
@@ -356,6 +383,9 @@ end
 require('neo-tree').setup({
   filesystem = {
     hijack_netrw_behavior = 'open_default',
+    filtered_items = {
+      hide_dotfiles = false,
+    },
     commands = {
       grep = function(state)
         local node = state.tree:get_node()
