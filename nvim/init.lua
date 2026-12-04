@@ -381,6 +381,20 @@ local function grep_in_selected_files(selected_files)
 end
 
 require('neo-tree').setup({
+  sources = { 'filesystem', 'buffers', 'git_status', 'document_symbols' },
+  source_selector = {
+    winbar = true,
+    truncation_character = '..',
+    sources = {
+      { source = 'filesystem' },
+      { source = 'buffers' },
+      { source = 'git_status' },
+      { source = 'document_symbols' },
+    },
+  },
+  document_symbols = {
+    follow_cursor = true,
+  },
   filesystem = {
     hijack_netrw_behavior = 'open_default',
     filtered_items = {
@@ -406,7 +420,7 @@ require('neo-tree').setup({
       end,
     },
     window = {
-      position = 'float',
+      -- position = 'float',
       mappings = {
         ['<C-g>'] = 'grep',
       },
@@ -740,7 +754,7 @@ map('n', '<leader>e', function()
   local file = vim.api.nvim_buf_get_name(0)
   require('neo-tree.command').execute({
     toggle = true,
-    position = 'float',
+    -- position = 'float',
     dir = vim.uv.cwd(),
     reveal_file = (file ~= '' and vim.uv.fs_stat(file)) and file or nil,
   })
