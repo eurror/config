@@ -170,6 +170,7 @@ end
 
 vim.pack.add({
   github('Mofiqul/vscode.nvim'),
+  { src = github('catppuccin/nvim'), name = 'catppuccin' },
   github('nvim-tree/nvim-web-devicons'),
   github('nvim-mini/mini.clue'),
   github('akinsho/bufferline.nvim'),
@@ -195,9 +196,9 @@ vim.pack.add({
 })
 
 vim.cmd.packadd('nvim.undotree')
-
+require('catppuccin').setup({})
 require('vscode').setup({})
-vim.cmd.colorscheme('vscode')
+vim.cmd.colorscheme('catppuccin')
 
 local devicons = require('nvim-web-devicons')
 devicons.setup()
