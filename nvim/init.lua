@@ -204,8 +204,12 @@ vim.pack.add({
 
 vim.cmd.packadd('nvim.undotree')
 require('catppuccin').setup({})
+local black = '#000000'
 require('vscode').setup({ color_overrides = {
-  vscBack = '#000000',
+  vscBack = black,
+  vscPopupBack = black,
+  vscSearch = black,
+  vscFoldBackground = black,
 } })
 vim.cmd.colorscheme('vscode')
 
