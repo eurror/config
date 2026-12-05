@@ -36,7 +36,14 @@ o.updatetime = 250
 o.virtualedit = 'block'
 
 o.list = true
-o.listchars = 'tab:» ,trail:·,nbsp:␣'
+vim.opt.listchars = {
+  space = '·',
+  tab = '→ ',
+  trail = '•',
+  nbsp = '␣',
+  extends = '›',
+  precedes = '‹',
+}
 
 o.laststatus = 3
 o.showmode = false
@@ -197,8 +204,10 @@ vim.pack.add({
 
 vim.cmd.packadd('nvim.undotree')
 require('catppuccin').setup({})
-require('vscode').setup({})
-vim.cmd.colorscheme('catppuccin')
+require('vscode').setup({ color_overrides = {
+  vscBack = '#000000',
+} })
+vim.cmd.colorscheme('vscode')
 
 local devicons = require('nvim-web-devicons')
 devicons.setup()
