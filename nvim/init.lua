@@ -67,7 +67,23 @@ autocmd('TextYankPost', {
     vim.hl.on_yank()
   end,
 })
-
+autocmd('BufHidden', {
+  callback = function(args)
+    local buf = args.buf
+    local is_empty = vim.api.nvim_buf_get_name(buf) == ''
+      and vim.bo[buf].buftype == ''
+      and not vim.bo[buf].modified
+      and vim.api.nvim_buf_line_count(buf) == 1
+      and vim.api.nvim_buf_get_lines(buf, 0, 1, false)[1] == ''
+    if is_empty then
+      vim.schedule(function()
+        if vim.api.nvim_buf_is_valid(buf) and vim.fn.bufwinid(buf) == -1 then
+          vim.api.nvim_buf_delete(buf, {})
+        end
+      end)
+    end
+  end,
+})
 autocmd('BufReadPost', {
   callback = function(args)
     if vim.bo[args.buf].filetype == 'gitcommit' then
@@ -221,11 +237,7 @@ clue.setup({
 local bufferline = require('bufferline')
 bufferline.setup({
   options = {
-    style_preset = bufferline.style_preset.default,
     diagnostics = 'nvim_lsp',
-    custom_filter = function(buf)
-      return vim.api.nvim_buf_get_name(buf) ~= ''
-    end,
   },
 })
 
