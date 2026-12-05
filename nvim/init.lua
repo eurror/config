@@ -368,11 +368,21 @@ local function grep_in_directory(directory)
   require('fff').live_grep({ cwd = directory, title = 'Grep in ' .. directory })
 end
 
-local function grep_in_selected_files(selected_files)
-  local directory = vim.fs.dirname(selected_files[1].filename)
-  local names = vim.tbl_map(function(file)
-    return file:make_relative(directory)
-  end, selected_files)
+local function common_directory(paths)
+  local common = vim.fs.dirname(paths[1])
+  for _, path in ipairs(paths) do
+    while not vim.fs.relpath(common, path) do
+      common = vim.fs.dirname(common)
+    end
+  end
+  return common
+end
+
+local function grep_in_selected_files(paths)
+  local directory = common_directory(paths)
+  local names = vim.tbl_map(function(path)
+    return vim.fs.relpath(directory, path)
+  end, paths)
   require('fff').live_grep({
     cwd = directory,
     title = ('Grep in %d files'):format(#names),
@@ -420,10 +430,15 @@ require('neo-tree').setup({
       end,
     },
     window = {
-      -- position = 'float',
+      position = 'float',
       mappings = {
         ['<C-g>'] = 'grep',
       },
+    },
+  },
+  window = {
+    popup = {
+      size = { height = '80%', width = '80%' },
     },
   },
 })
@@ -754,7 +769,8 @@ map('n', '<leader>e', function()
   local file = vim.api.nvim_buf_get_name(0)
   require('neo-tree.command').execute({
     toggle = true,
-    -- position = 'float',
+    source = 'last',
+    position = 'float',
     dir = vim.uv.cwd(),
     reveal_file = (file ~= '' and vim.uv.fs_stat(file)) and file or nil,
   })
