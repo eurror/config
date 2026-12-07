@@ -32,6 +32,7 @@ return {
       vim.lsp.enable(vim.tbl_keys(languages.servers))
     end,
   },
+
   {
     src = 'mason-org/mason.nvim',
     cmd = { 'Mason', 'MasonInstall', 'MasonUninstall', 'MasonUninstallAll', 'MasonUpdate', 'MasonLog' },
@@ -51,6 +52,7 @@ return {
       require('mason').setup({ install_root_dir = mason_root, PATH = 'skip' })
     end,
   },
+
   {
     src = 'gipo355/nvim-intellij-lsp',
     -- setup() calls vim.lsp.enable(), which attaches to the buffer that triggered loading.
@@ -59,7 +61,6 @@ return {
       require('intellij-lsp').setup({
         jdk = '$JAVA_HOME',
         jvm_args = { '-Xmx4096m' },
-        organize_imports_on_save = true,
         build_tool = 'maven',
         accept_eula = true,
         data_sharing = 'none',

@@ -10,10 +10,12 @@ return {
     astro = { indent = 2, format = prettier },
     css = { indent = 2, format = prettier },
     html = { indent = 2, format = prettier },
+    java = { indent = 2, format = { 'google-java-format' } },
     javascript = { indent = 2, format = prettier },
     javascriptreact = { indent = 2, format = prettier },
     json = { indent = 2, format = prettier },
     jsonc = { indent = 2, format = prettier },
+    kotlin = { indent = 2, format = { 'ktfmt' } },
     lua = { indent = 2, format = { 'stylua' } },
     markdown = { indent = 2, format = prettier },
     php = { format = { 'pint' } },
@@ -72,6 +74,8 @@ return {
   --- server; `pint` is installed per project with Composer.
   ---@type table<string, string>
   formatters = {
+    ['google-java-format'] = 'google-java-format',
+    ktfmt = 'ktfmt',
     pg_format = 'pgformatter',
     prettierd = 'prettierd',
     stylua = 'stylua',
