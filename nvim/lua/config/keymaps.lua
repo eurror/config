@@ -7,6 +7,16 @@ map('x', 'R', 'P', { desc = 'Replace selection keeping register' })
 map({ 'n', 'i', 'x' }, '<A-CR>', '<Esc>o', { desc = 'Open line below' })
 map('n', '<leader>u', '<Cmd>Undotree<CR>', { desc = 'Undotree' })
 
+map('i', '<Tab>', function()
+  if vim.fn.pumvisible() == 1 then
+    return vim.fn.complete_info({ 'selected' }).selected == -1 and '<C-n><C-y>' or '<C-y>'
+  end
+  if vim.snippet.active({ direction = 1 }) then
+    return '<Cmd>lua vim.snippet.jump(1)<CR>'
+  end
+  return '<Tab>'
+end, { expr = true, desc = 'Accept completion' })
+
 local Terminal = require('ui.terminal')
 local shell = Terminal.new({ vim.o.shell, '-i' })
 local lazygit = Terminal.new({ 'lazygit' })
