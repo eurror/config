@@ -15,6 +15,8 @@ brew "eza"
 brew "fd"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+# GitHub command-line tool
+brew "gh"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
 # Extensions to follow Vincent Driessen's branching model
@@ -71,7 +73,6 @@ brew "uv"
 brew "yazi"
 # Uninstaller and cleaning assistant
 cask "app-cleaner"
-cask "aptakube"
 # Anthropic's official Claude AI desktop app
 cask "claude"
 # Brings the power of Copilot coding agent directly to your terminal
@@ -80,6 +81,8 @@ cask "copilot-cli"
 cask "cyberduck"
 # Utility that prevents the system from going to sleep
 cask "domzilla-caffeine"
+# JetBrains Mono patched with Nerd Fonts developer icons
+cask "font-jetbrains-mono-nerd-font"
 # San Francisco Mono with programming ligatures and Nerd Fonts icons
 cask "font-sf-mono-nerd-font-ligaturized"
 # Desktop automation application
@@ -104,6 +107,8 @@ cask "pearcleaner"
 cask "postman"
 # Messaging app with a focus on speed and security
 cask "telegram"
+# Multiplayer code editor
+cask "zed"
 mas "RunCatNeo", id: 6757801838
 mas "Showglass", id: 6825285694
 mas "SnippetsLab", id: 1006087419
