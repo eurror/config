@@ -17,6 +17,8 @@ input {
         drag true
         drag-lock
         accel-profile "flat"
+        accel-speed 0.5
+        scroll-factor 0.5
     }
 
     mouse {

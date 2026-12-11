@@ -5,7 +5,7 @@
 
 output "eDP-1" {
     mode "1920x1200@165.015"
-    scale 1.25
+    scale 1.0
     variable-refresh-rate
     hot-corners {
         off

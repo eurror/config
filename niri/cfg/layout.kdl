@@ -1,11 +1,12 @@
 layout {
     background-color "transparent"
+    always-center-single-column
 
-    gaps 0
+    // gaps 0
 
-    focus-ring {
-        off
-    }
+    // focus-ring {
+    //     off
+    // }
 
     border {
         off
@@ -20,5 +21,14 @@ layout {
         right 0
         top 0
         bottom 0
+    }
+
+    default-column-width {
+        proportion 1.0
+    }
+
+    preset-column-widths {
+        proportion 0.5
+        proportion 1.0
     }
 }
