@@ -1,3 +1,24 @@
 layout {
     background-color "transparent"
+
+    gaps 0
+
+    focus-ring {
+        off
+    }
+
+    border {
+        off
+    }
+
+    shadow {
+        off
+    }
+
+    struts {
+        left 0
+        right 0
+        top 0
+        bottom 0
+    }
 }

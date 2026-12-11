@@ -3,18 +3,16 @@ return {
   cmd = 'ConformInfo',
   init = function()
     -- Both load conform on first use.
-    vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
+    vim.o.formatexpr = function()
+      return require('conform').formatexpr()
+    end
     vim.keymap.set({ 'n', 'x' }, '<leader>=', function()
       require('conform').format({ async = true })
     end, { desc = 'Format' })
   end,
   config = function()
-    local formatters_by_ft = {}
-    for filetype, language in pairs(require('config.languages').filetypes) do
-      formatters_by_ft[filetype] = language.format
-    end
     require('conform').setup({
-      formatters_by_ft = formatters_by_ft,
+      formatters_by_ft = require('config.languages').by_filetype('format'),
       formatters = {
         ktfmt = { prepend_args = { '--google-style' } },
       },

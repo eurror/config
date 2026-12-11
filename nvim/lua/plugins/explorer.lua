@@ -36,6 +36,9 @@ return {
     lazy = false,
     deps = { 'nvim-lua/plenary.nvim', 'MunifTanjim/nui.nvim', 'nvim-tree/nvim-web-devicons' },
     init = function()
+      -- neo-tree opens directories: keep netrw and the built-in |dir| browser out of its way.
+      vim.g.loaded_netrwPlugin = 1
+      vim.g.loaded_nvim_dir_plugin = 1
       vim.keymap.set('n', '<leader>e', function()
         local file = vim.api.nvim_buf_get_name(0)
         require('neo-tree.command').execute({

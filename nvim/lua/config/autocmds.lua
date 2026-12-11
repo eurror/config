@@ -1,4 +1,4 @@
-local group = vim.api.nvim_create_augroup('config.autocmds', {})
+local group = vim.api.nvim_create_augroup('config.autocmds')
 
 ---@param event string|string[]
 ---@param opts vim.api.keyset.create_autocmd
@@ -7,9 +7,9 @@ local function autocmd(event, opts)
   vim.api.nvim_create_autocmd(event, opts)
 end
 
-autocmd('TextYankPost', {
+autocmd({ 'TextYankPost', 'TextPutPost' }, {
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
@@ -25,7 +25,7 @@ autocmd('BufHidden', {
     if is_empty then
       vim.schedule(function()
         if vim.api.nvim_buf_is_valid(buf) and vim.fn.bufwinid(buf) == -1 then
-          vim.api.nvim_buf_delete(buf, {})
+          vim.api.nvim_buf_delete(buf)
         end
       end)
     end
@@ -61,10 +61,7 @@ autocmd('CmdlineChanged', {
   end,
 })
 
-local indents = {} ---@type table<string, integer>
-for filetype, language in pairs(require('config.languages').filetypes) do
-  indents[filetype] = language.indent
-end
+local indents = require('config.languages').by_filetype('indent')
 
 autocmd('FileType', {
   pattern = vim.tbl_keys(indents),
@@ -82,6 +79,7 @@ autocmd('FileType', {
       return
     end
     vim.wo[0][0].foldmethod = 'expr'
+    -- A string, not the Lua function: :mksession (and so :restart) cannot save a function.
     vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
   end,
 })
@@ -102,72 +100,5 @@ autocmd({ 'InsertLeave', 'TextChanged', 'FocusLost', 'BufLeave' }, {
         vim.cmd('silent! lockmarks update')
       end)
     end
-  end,
-})
-
----@param win integer
-local function is_float(win)
-  return vim.api.nvim_win_get_config(win).relative ~= ''
-end
-
----@return vim.api.keyset.win_config
-local function centered()
-  local columns, lines = vim.o.columns, vim.o.lines
-  local width, height = math.floor(columns * 0.8), math.floor(lines * 0.8)
-  return {
-    relative = 'editor',
-    width = width,
-    height = height,
-    col = math.floor((columns - width) / 2),
-    row = math.floor((lines - height) / 2),
-  }
-end
-
----@return vim.api.keyset.win_config
-local function right_panel()
-  local width = 40
-  return {
-    relative = 'editor',
-    width = width,
-    height = vim.o.lines - vim.o.cmdheight - 4,
-    col = vim.o.columns - width,
-    row = 1,
-  }
-end
-
-local float_layouts = {
-  help = centered,
-  qf = centered,
-  man = centered,
-  ['nvim-undotree'] = right_panel,
-}
-
----@param win integer
----@param layout fun(): vim.api.keyset.win_config
-local function to_float(win, layout)
-  local tab_wins = vim.api.nvim_tabpage_list_wins(vim.api.nvim_win_get_tabpage(win))
-  local regular = vim.tbl_filter(function(w)
-    return not is_float(w)
-  end, tab_wins)
-  if is_float(win) or #regular == 1 then
-    return
-  end
-  vim.api.nvim_win_set_config(win, layout())
-end
-
-autocmd({ 'BufWinEnter', 'FileType' }, {
-  callback = function(args)
-    vim.schedule(function()
-      if not vim.api.nvim_buf_is_valid(args.buf) then
-        return
-      end
-      local layout = float_layouts[vim.bo[args.buf].filetype]
-      if not layout then
-        return
-      end
-      for _, win in ipairs(vim.fn.win_findbuf(args.buf)) do
-        to_float(win, layout)
-      end
-    end)
   end,
 })

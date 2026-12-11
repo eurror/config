@@ -105,7 +105,7 @@ end
 function M.setup()
   set_highlights()
 
-  local group = vim.api.nvim_create_augroup('ui.statusline', {})
+  local group = vim.api.nvim_create_augroup('ui.statusline')
   vim.api.nvim_create_autocmd('ColorScheme', { group = group, callback = set_highlights })
   vim.api.nvim_create_autocmd({ 'ModeChanged', 'RecordingEnter', 'RecordingLeave' }, {
     group = group,
@@ -114,7 +114,7 @@ function M.setup()
     end,
   })
 
-  vim.o.guicursor = table.concat({
+  vim.o.guicursor = {
     'n:block-ModeNormalCursor',
     'o:hor20-ModeNormalCursor',
     'v:block-ModeVisualCursor',
@@ -123,7 +123,7 @@ function M.setup()
     'r-cr:hor20-ModeReplaceCursor',
     'c:block-ModeCommandCursor',
     't:block-blinkon500-blinkoff500-ModeTerminalCursor',
-  }, ',')
+  }
   vim.o.statusline = "%!v:lua.require'ui.statusline'.render()"
 end
 

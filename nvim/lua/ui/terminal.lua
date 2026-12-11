@@ -2,27 +2,26 @@
 --- keeps the job alive; the buffer is wiped when the job exits.
 ---@class Terminal
 ---@field cmd string[]
+---@field layout ui.float.Layout
 ---@field buf integer
 ---@field win integer
 local Terminal = {}
 Terminal.__index = Terminal
 
 ---@param cmd string[]
+---@param layout? ui.float.Layout Default: almost the whole editor.
 ---@return Terminal
-function Terminal.new(cmd)
-  return setmetatable({ cmd = cmd, buf = -1, win = -1 }, Terminal)
+function Terminal.new(cmd, layout)
+  return setmetatable({
+    cmd = cmd,
+    layout = layout or require('ui.float').centered(0.99),
+    buf = -1,
+    win = -1,
+  }, Terminal)
 end
 
 function Terminal:open()
-  local columns, lines = vim.o.columns, vim.o.lines
-  local width, height = math.floor(columns * 0.99), math.floor(lines * 0.99)
-  self.win = vim.api.nvim_open_win(self.buf, true, {
-    relative = 'editor',
-    width = width,
-    height = height,
-    col = math.floor((columns - width) / 2),
-    row = math.floor((lines - height) / 2),
-  })
+  self.win = vim.api.nvim_open_win(self.buf, true, self.layout())
   vim.cmd.startinsert()
 end
 

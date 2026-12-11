@@ -6,10 +6,9 @@ local mason_root = vim.fs.joinpath(vim.fn.stdpath('data'), 'mason')
 --- when something is actually missing.
 local function ensure_installed()
   local registry = require('mason-registry')
-  local packages = vim.list_extend(vim.tbl_values(languages.servers), vim.tbl_values(languages.formatters))
   local missing = vim.tbl_filter(function(name)
     return not registry.is_installed(name)
-  end, packages)
+  end, languages.mason_packages())
   if #missing == 0 then
     return
   end
@@ -41,12 +40,7 @@ return {
       -- would do here keeps Mason itself off the startup path.
       vim.env.MASON = mason_root
       vim.env.PATH = vim.fs.joinpath(mason_root, 'bin') .. ':' .. vim.env.PATH
-      vim.api.nvim_create_autocmd('User', {
-        group = vim.api.nvim_create_augroup('plugins.mason', {}),
-        pattern = 'VeryLazy',
-        once = true,
-        callback = ensure_installed,
-      })
+      require('core.pack').on_very_lazy(ensure_installed)
     end,
     config = function()
       require('mason').setup({ install_root_dir = mason_root, PATH = 'skip' })

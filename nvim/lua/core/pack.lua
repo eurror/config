@@ -121,7 +121,7 @@ end
 function Plugin:add_triggers()
   local events, filetypes = as_list(self.spec.event), as_list(self.spec.ft)
   if #events + #filetypes > 0 then
-    self.group = vim.api.nvim_create_augroup('pack.' .. self.name, {})
+    self.group = vim.api.nvim_create_augroup('pack.' .. self.name)
   end
   for _, event in ipairs(events) do
     local name, pattern = event:match('^(%S+)%s*(.*)$')
@@ -167,7 +167,7 @@ function Plugin:load_on(event, pattern)
         if not before[group] then
           vim.api.nvim_exec_autocmds(event, {
             group = group,
-            buffer = event ~= 'User' and ev.buf or nil,
+            buf = event ~= 'User' and ev.buf or nil,
             pattern = event == 'User' and ev.match or nil,
             data = ev.data,
             modeline = false,
@@ -241,6 +241,24 @@ local function spec_modules(dir)
   return modules
 end
 
+local very_lazy_fired = false
+
+--- Runs `callback` once after the first screen is drawn, or soon if that has already happened.
+---@param callback fun()
+function M.on_very_lazy(callback)
+  if very_lazy_fired then
+    vim.schedule(callback)
+    return
+  end
+  vim.api.nvim_create_autocmd('User', {
+    pattern = 'VeryLazy',
+    once = true,
+    callback = function()
+      callback()
+    end,
+  })
+end
+
 ---@param dir string
 function M.setup(dir)
   for _, module in ipairs(spec_modules(dir)) do
@@ -250,7 +268,7 @@ function M.setup(dir)
     end
   end
 
-  local group = vim.api.nvim_create_augroup('pack', {})
+  local group = vim.api.nvim_create_augroup('pack')
 
   -- Hooks for installs done inside vim.pack.add() wait until every plugin has a path.
   local pending_builds = {} ---@type Plugin[]?
@@ -275,6 +293,7 @@ function M.setup(dir)
     group = group,
     once = true,
     callback = vim.schedule_wrap(function()
+      very_lazy_fired = true
       vim.api.nvim_exec_autocmds('User', { pattern = 'VeryLazy', modeline = false })
     end),
   })

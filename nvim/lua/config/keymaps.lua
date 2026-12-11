@@ -5,7 +5,6 @@ local map = vim.keymap.set
 map('n', '<Esc>', '<Cmd>nohlsearch<CR>')
 map('x', 'R', 'P', { desc = 'Replace selection keeping register' })
 map({ 'n', 'i', 'x' }, '<A-CR>', '<Esc>o', { desc = 'Open line below' })
-map('n', '<leader>u', '<Cmd>Undotree<CR>', { desc = 'Undotree' })
 
 map('i', '<Tab>', function()
   if vim.fn.pumvisible() == 1 then

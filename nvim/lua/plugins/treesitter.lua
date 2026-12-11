@@ -8,14 +8,9 @@ return {
     require('nvim-treesitter').update()
   end,
   config = function()
-    vim.api.nvim_create_autocmd('User', {
-      group = vim.api.nvim_create_augroup('plugins.treesitter', {}),
-      pattern = 'VeryLazy',
-      once = true,
-      callback = function()
-        -- Asynchronous; a no-op for parsers already installed.
-        require('nvim-treesitter').install(require('config.languages').parsers)
-      end,
-    })
+    require('core.pack').on_very_lazy(function()
+      -- Asynchronous; a no-op for parsers already installed.
+      require('nvim-treesitter').install(require('config.languages').parsers)
+    end)
   end,
 }

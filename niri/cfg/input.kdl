@@ -17,13 +17,10 @@ input {
         drag true
         drag-lock
         accel-profile "flat"
-        disabled-on-external-mouse
     }
 
     mouse {
         accel-profile "flat"
         accel-speed 0.0
     }
-
-    focus-follows-mouse
 }

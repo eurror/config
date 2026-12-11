@@ -20,6 +20,12 @@ return {
       })
     end,
   },
-  -- Optional package shipped with Nvim.
-  { name = 'nvim.undotree', cmd = 'Undotree' },
+  {
+    -- Optional package shipped with Nvim.
+    name = 'nvim.undotree',
+    cmd = 'Undotree',
+    init = function()
+      vim.keymap.set('n', '<leader>u', '<Cmd>Undotree<CR>', { desc = 'Undotree' })
+    end,
+  },
 }

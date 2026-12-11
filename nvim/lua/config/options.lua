@@ -6,7 +6,6 @@ o.signcolumn = 'yes'
 o.cursorline = true
 o.scrolloff = 8
 o.sidescrolloff = 8
-o.wrap = true
 o.linebreak = true
 o.breakindent = true
 o.smoothscroll = true
@@ -31,7 +30,7 @@ o.updatetime = 250
 o.virtualedit = 'block'
 
 o.list = true
-vim.opt.listchars = {
+o.listchars = {
   space = '·',
   tab = '→ ',
   trail = '•',
@@ -56,4 +55,3 @@ o.completeopt = 'menuone,noselect,popup,fuzzy'
 o.wildmode = 'noselect:lastused,full'
 o.wildoptions = 'pum,fuzzy'
 vim.g.health = { style = 'float' }
-vim.g.loaded_netrwPlugin = 1

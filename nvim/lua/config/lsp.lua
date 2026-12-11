@@ -40,7 +40,7 @@ local function trigger_on_identifiers(client)
 end
 
 vim.api.nvim_create_autocmd('LspAttach', {
-  group = vim.api.nvim_create_augroup('config.lsp', {}),
+  group = vim.api.nvim_create_augroup('config.lsp'),
   callback = function(args)
     local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
 

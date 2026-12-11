@@ -44,10 +44,6 @@
       "rev": "10fc361835c856ba4233ef5ea135b919bf3dce97",
       "src": "https://github.com/MunifTanjim/nui.nvim"
     },
-    "nvim": {
-      "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
-      "src": "https://github.com/catppuccin/nvim"
-    },
     "nvim-intellij-lsp": {
       "rev": "92ea0202ff3d746b8e15a0711e89cbe10f1ddecd",
       "src": "https://github.com/gipo355/nvim-intellij-lsp"
