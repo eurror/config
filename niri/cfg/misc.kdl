@@ -22,3 +22,7 @@ debug {
 hotkey-overlay {
     skip-at-startup
 }
+
+blur {
+    off
+}

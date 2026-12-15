@@ -5,7 +5,7 @@ window-rule {
 
 window-rule {
     background-effect {
-        blur true
+        blur false
         xray false
     }
 }
@@ -13,8 +13,8 @@ window-rule {
 window-rule {
     match app-id="rog-control-center"
     open-floating true
-    default-column-width { fixed 1200; }
-    default-window-height { fixed 650; }
+    default-column-width { fixed 1900; }
+    default-window-height { fixed 1000; }
     open-focused true
 }
 
@@ -30,14 +30,9 @@ window-rule {
     open-focused false
 }
 
-layer-rule {
-    match namespace="^noctalia-wallpaper"
-    place-within-backdrop true
-}
-
-layer-rule {
-    match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
-    background-effect {
-        xray false
-    }
+window-rule {
+  match app-id="dev.noctalia.Noctalia"
+  open-floating true
+  default-column-width { fixed 1900; }
+  default-window-height { fixed 1000; }
 }
