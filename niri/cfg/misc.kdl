@@ -26,3 +26,9 @@ hotkey-overlay {
 blur {
     off
 }
+
+overview {
+    workspace-shadow {
+        off
+    }
+}
