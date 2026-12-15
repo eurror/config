@@ -2,11 +2,11 @@ layout {
     background-color "transparent"
     always-center-single-column
 
-    // gaps 0
+    gaps 1
 
-    // focus-ring {
-    //     off
-    // }
+    focus-ring {
+        width 1
+    }
 
     border {
         off
