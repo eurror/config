@@ -4,6 +4,9 @@
 !.ideavimrc
 !.gitattributes
 
+!environment.d/**
+!environment.d/
+
 !git/**
 !git/
 
@@ -12,6 +15,9 @@
 
 !kitty/**
 !kitty/
+
+!MangoHud/**
+!MangoHud/
 
 !nvim/**
 !nvim/
