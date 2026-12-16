@@ -1,9 +1,6 @@
 window-rule {
     geometry-corner-radius 5
     clip-to-geometry true
-}
-
-window-rule {
     background-effect {
         blur false
         xray false
@@ -19,20 +16,38 @@ window-rule {
 }
 
 window-rule {
-    match app-id="steam"
-    exclude title=r#"^[Ss]team$"#
-    open-floating true
-}
-
-window-rule {
-    match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
-    default-floating-position x=10 y=10 relative-to="bottom-right"
-    open-focused false
-}
-
-window-rule {
   match app-id="dev.noctalia.Noctalia"
   open-floating true
   default-column-width { fixed 1900; }
   default-window-height { fixed 1000; }
+}
+
+window-rule {
+    match app-id="org.telegram.desktop"
+    open-on-workspace "chat"
+}
+
+window-rule {
+    match app-id="com.anthropic.Claude"
+    open-on-workspace "chat"
+}
+
+window-rule {
+    match app-id="helium"
+    open-on-workspace "browser"
+}
+
+window-rule {
+    match app-id="steam"
+    open-on-workspace "games"
+}
+
+window-rule {
+    match app-id="jetbrains-idea"
+    open-on-workspace "code"
+}
+
+window-rule {
+    match app-id="dev.zed.Zed"
+    open-on-workspace "code"
 }
