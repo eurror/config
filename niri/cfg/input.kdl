@@ -19,7 +19,7 @@ input {
         accel-profile "flat"
         accel-speed 0.5
         scroll-factor 0.5
-        // disabled-on-external-mouse
+        disabled-on-external-mouse
     }
 
     mouse {
