@@ -1,0 +1,5 @@
+workspace "browser"
+workspace "code"
+workspace "chat"
+workspace "games"
+
