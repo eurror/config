@@ -9,6 +9,7 @@ require('config.options')
 require('config.autocmds')
 require('config.keymaps')
 require('config.lsp')
+require('config.match-next')
 require('ui.statusline').setup()
 
 local float = require('ui.float')
