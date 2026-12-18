@@ -6,6 +6,13 @@ map('n', '<Esc>', '<Cmd>nohlsearch<CR>')
 map('x', 'R', 'P', { desc = 'Replace selection keeping register' })
 map({ 'n', 'i', 'x' }, '<A-CR>', '<Esc>o', { desc = 'Open line below' })
 
+map('n', '<A-Down>', '<Cmd>move .+1<CR>==', { desc = 'Move line down' })
+map('n', '<A-Up>', '<Cmd>move .-2<CR>==', { desc = 'Move line up' })
+map('i', '<A-Down>', '<Esc><Cmd>move .+1<CR>==gi', { desc = 'Move line down' })
+map('i', '<A-Up>', '<Esc><Cmd>move .-2<CR>==gi', { desc = 'Move line up' })
+map('x', '<A-Down>', ":move '>+1<CR>gv=gv", { desc = 'Move selection down' })
+map('x', '<A-Up>', ":move '<-2<CR>gv=gv", { desc = 'Move selection up' })
+
 map('i', '<Tab>', function()
   if vim.fn.pumvisible() == 1 then
     return vim.fn.complete_info({ 'selected' }).selected == -1 and '<C-n><C-y>' or '<C-y>'

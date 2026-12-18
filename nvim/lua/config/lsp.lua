@@ -17,6 +17,8 @@ vim.diagnostic.config({
   },
 })
 
+vim.keymap.del({ 'n', 'x' }, 'gra')
+
 local identifier_chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_'
 
 --- Request completion while typing identifiers, not only after trigger characters.
@@ -54,6 +56,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
       vim.keymap.set('n', 'gd', function()
         vim.lsp.buf.definition()
       end, { buffer = args.buf, desc = 'Go to definition' })
+    end
+
+    if client:supports_method('textDocument/codeAction') then
+      vim.keymap.set({ 'n', 'x' }, '<leader>ca', vim.lsp.buf.code_action, { buffer = args.buf, desc = 'Code actions' })
     end
   end,
 })

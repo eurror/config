@@ -15,6 +15,7 @@ binds {
     Mod+Shift+Q                         hotkey-overlay-title="Session Menu" { spawn-sh "noctalia msg panel-toggle session"; }
     Mod+Tab                             hotkey-overlay-title="Switch window"{ spawn-sh "noctalia msg window-switcher"; }
     Print                               hotkey-overlay-title="Take a screenshot" { spawn-sh "noctalia msg screenshot-region"; }
+    Mod+V                               hotkey-overlay-title="Clipboard" { spawn-sh "noctalia msg panel-toggle clipboard"; }
 
     XF86Launch1                         hotkey-overlay-title="Rog Control Center" { spawn "rog-control-center"; }
     XF86Launch3                         allow-when-locked=true { spawn "asusctl" "aura" "effect" "--next-mode"; }
