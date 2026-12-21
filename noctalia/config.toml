@@ -1,2 +1,5 @@
 [shell]
 polkit_agent = true
+
+[widget.taskbar]
+type = "taskbar"

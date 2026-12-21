@@ -2,4 +2,4 @@
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Miscellaneous#spawn-sh-at-startup
 
 spawn-at-startup "noctalia"
-
+spawn-sh-at-startup "sleep 3 && rog-control-center --background"
