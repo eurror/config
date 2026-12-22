@@ -46,6 +46,7 @@ M.parsers = {
   'javascript',
   'jsdoc',
   'json',
+  'kotlin',
   'luadoc',
   'nginx',
   'php',
