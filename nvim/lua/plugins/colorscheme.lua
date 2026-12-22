@@ -9,7 +9,7 @@ return {
           gradient = true,
         },
       })
-      vim.cmd.colorscheme('vscode-black')
+      vim.cmd.colorscheme('christmas-night')
     end,
   },
 }
