@@ -29,6 +29,7 @@ return {
     lazy = false,
     config = function()
       vim.lsp.enable(vim.tbl_keys(languages.servers))
+      vim.lsp.enable('sourcekit')
     end,
   },
 

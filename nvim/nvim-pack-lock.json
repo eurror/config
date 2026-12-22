@@ -4,10 +4,6 @@
       "rev": "655133c3b4c3e5e05ec549b9f8cc2894ac6f51b3",
       "src": "https://github.com/akinsho/bufferline.nvim"
     },
-    "catppuccin": {
-      "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
-      "src": "https://github.com/catppuccin/nvim"
-    },
     "conform.nvim": {
       "rev": "016802de402556da54c36bd7359b441266b01cdd",
       "src": "https://github.com/stevearc/conform.nvim"
@@ -69,9 +65,9 @@
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
     },
-    "vscode.nvim": {
-      "rev": "6439ed89d0e10193f07e92268a321d7c6f6e93ee",
-      "src": "https://github.com/Mofiqul/vscode.nvim"
+    "vscode-black-modern.nvim": {
+      "rev": "95c5014fd7bd0ffde51c3456e028abb3a0d726fa",
+      "src": "https://github.com/eurror/vscode-black-modern.nvim"
     },
     "yazi.nvim": {
       "rev": "d8bd4cc258fdbe2bad71a383d390a96c80ecb628",

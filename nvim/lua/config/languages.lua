@@ -29,6 +29,7 @@ M.filetypes = {
   typescript = { indent = 2, format = prettier },
   typescriptreact = { indent = 2, format = prettier },
   yaml = { indent = 2, format = prettier },
+  swift = { indent = 2, format = { 'swift' } },
 }
 
 --- Tree-sitter parsers, including injection-only ones (jsdoc, luadoc, regex, …).
@@ -56,6 +57,7 @@ M.parsers = {
   'tsx',
   'typescript',
   'yaml',
+  'swift',
 }
 
 --- nvim-lspconfig server → Mason package. Java is served by nvim-intellij-lsp.
