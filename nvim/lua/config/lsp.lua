@@ -41,6 +41,27 @@ local function trigger_on_identifiers(client)
   provider.triggerCharacters = chars
 end
 
+local highlight_group = vim.api.nvim_create_augroup('config.lsp.highlight')
+
+---@param buf integer
+local function highlight_references(buf)
+  vim.api.nvim_clear_autocmds({ group = highlight_group, buf = buf })
+  vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
+    group = highlight_group,
+    buf = buf,
+    callback = function()
+      if #vim.lsp.get_clients({ bufnr = buf, method = 'textDocument/documentHighlight' }) > 0 then
+        vim.lsp.buf.document_highlight()
+      end
+    end,
+  })
+  vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI', 'BufLeave' }, {
+    group = highlight_group,
+    buf = buf,
+    callback = vim.lsp.buf.clear_references,
+  })
+end
+
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('config.lsp'),
   callback = function(args)
@@ -50,6 +71,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
       trigger_on_identifiers(client)
       vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
       vim.bo[args.buf].autocomplete = false
+    end
+
+    if client:supports_method('textDocument/documentHighlight') then
+      highlight_references(args.buf)
     end
 
     if client:supports_method('textDocument/definition') then

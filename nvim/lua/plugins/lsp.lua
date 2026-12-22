@@ -2,7 +2,7 @@ local languages = require('config.languages')
 
 local mason_root = vim.fs.joinpath(vim.fn.stdpath('data'), 'mason')
 
---- Installs missing servers and formatters. The registry is refreshed only
+--- Installs missing servers, formatters and debuggers. The registry is refreshed only
 --- when something is actually missing.
 local function ensure_installed()
   local registry = require('mason-registry')

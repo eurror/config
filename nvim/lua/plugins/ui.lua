@@ -23,7 +23,10 @@ return {
         clues = {
           { mode = { 'n', 'x' }, keys = '<Leader>g', desc = '+Git' },
           { mode = 'n', keys = '<Leader>t', desc = '+Toggle' },
-          { mode = 'n', keys = '<Leader>f', desc = '+Find' },
+          { mode = { 'n', 'x' }, keys = '<Leader>f', desc = '+Find' },
+          { mode = { 'n', 'x' }, keys = '<Leader>b', desc = '+Debug' },
+          { mode = 'n', keys = '<Leader>r', desc = '+Run tests' },
+          { mode = 'n', keys = '<Leader>q', desc = '+Session' },
           clue.gen_clues.square_brackets(),
           clue.gen_clues.builtin_completion(),
           clue.gen_clues.g(),

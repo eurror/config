@@ -65,8 +65,11 @@ M.parsers = {
 ---@type table<string, string>
 M.servers = {
   astro = 'astro-language-server',
+  bashls = 'bash-language-server',
+  cssls = 'css-lsp',
   docker_language_server = 'docker-language-server',
   eslint = 'eslint-lsp',
+  html = 'html-lsp',
   intelephense = 'intelephense',
   jsonls = 'json-lsp',
   lua_ls = 'lua-language-server',
@@ -89,6 +92,8 @@ M.formatters = {
   stylua = 'stylua',
 }
 
+M.debuggers = { 'debugpy', 'js-debug-adapter', 'php-debug-adapter' }
+
 --- Filetype → one field of its settings, for the filetypes that set it.
 ---@param field 'indent'|'format'
 ---@return table<string, any>
@@ -100,10 +105,10 @@ function M.by_filetype(field)
   return values
 end
 
---- Every Mason package the servers and formatters need.
+--- Every Mason package the servers, formatters and debuggers need.
 ---@return string[]
 function M.mason_packages()
-  return vim.list_extend(vim.tbl_values(M.servers), vim.tbl_values(M.formatters))
+  return vim.iter({ vim.tbl_values(M.servers), vim.tbl_values(M.formatters), M.debuggers }):flatten():totable()
 end
 
 return M

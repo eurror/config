@@ -108,6 +108,16 @@ return {
     end,
   },
   {
+    src = 'antosha417/nvim-lsp-file-operations',
+    lazy = false,
+    deps = { 'nvim-neo-tree/neo-tree.nvim' },
+    config = function()
+      local operations = require('lsp-file-operations')
+      operations.setup({ auto_save = true })
+      vim.lsp.config('*', { capabilities = operations.default_capabilities() })
+    end,
+  },
+  {
     -- Loaded by the grep commands above. Deferring it also defers the file
     -- indexing its plugin/ script would otherwise start on every UIEnter.
     src = 'dmtrKovalenko/fff',
