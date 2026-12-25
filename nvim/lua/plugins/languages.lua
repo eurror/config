@@ -2,6 +2,12 @@ return {
   {
     "mfussenegger/nvim-jdtls",
     opts = {
+      jdtls = { cmd_env = { JAVA_HOME = "/usr/lib/jvm/java-25-openjdk" } },
+      cmd = {
+        "/usr/bin/jdtls",
+        "--jvm-arg=-javaagent:"
+          .. vim.fn.expand("~/.m2/repository/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar"),
+      },
       settings = {
         java = {
           configuration = {
@@ -19,6 +25,7 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
+        jdtls = { mason = false },
         kotlin_language_server = { enabled = false },
         kotlin_lsp = {},
         sourcekit = { mason = false, filetypes = { "swift" } },
