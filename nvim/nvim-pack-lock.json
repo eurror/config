@@ -96,10 +96,6 @@
       "rev": "e5a14a9dbbf8ffe53b590adcc097a8e7f3dd4d60",
       "src": "https://github.com/igorlfs/nvim-dap-view"
     },
-    "nvim-intellij-lsp": {
-      "rev": "92ea0202ff3d746b8e15a0711e89cbe10f1ddecd",
-      "src": "https://github.com/gipo355/nvim-intellij-lsp"
-    },
     "nvim-lsp-file-operations": {
       "rev": "ccda0122157b7c7e7ee71e607d83919842a5f58e",
       "src": "https://github.com/antosha417/nvim-lsp-file-operations"

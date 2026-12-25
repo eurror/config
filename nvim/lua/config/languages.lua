@@ -61,7 +61,7 @@ M.parsers = {
   'swift',
 }
 
---- nvim-lspconfig server → Mason package. Java is served by nvim-intellij-lsp.
+--- nvim-lspconfig server → Mason package.
 ---@type table<string, string>
 M.servers = {
   astro = 'astro-language-server',
@@ -72,6 +72,7 @@ M.servers = {
   html = 'html-lsp',
   intelephense = 'intelephense',
   jsonls = 'json-lsp',
+  kotlin_lsp = 'kotlin-lsp',
   lua_ls = 'lua-language-server',
   marksman = 'marksman',
   postgres_lsp = 'postgres-language-server',
