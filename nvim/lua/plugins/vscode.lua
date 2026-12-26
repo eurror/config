@@ -11,7 +11,7 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "christmas-night",
+      colorscheme = "vscode-black",
     },
   },
 }
